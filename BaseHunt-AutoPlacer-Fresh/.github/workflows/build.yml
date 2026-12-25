@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,11 +22,11 @@ jobs:
           cache: maven
 
       - name: Build plugin
-        run: mvn -B package
-        working-directory: BaseHunt-AutoPlacer-Fresh
+        run: mvn -B -f "BaseHunt-AutoPlacer-Fresh (1)/pom.xml" package
 
-      - name: Upload plugin JAR
+      - name: Upload plugin
         uses: actions/upload-artifact@v4
         with:
           name: BaseHuntAutoPlacer
-          path: BaseHunt-AutoPlacer-Fresh/target/*.jar
+          path: '**/target/*.jar'
+          if-no-files-found: error
